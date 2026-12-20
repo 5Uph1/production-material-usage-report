@@ -1,0 +1,21 @@
+{
+  "name": "production-report",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,client \"npm:dev --workspace server\" \"npm:dev --workspace client\"",
+    "import": "tsx server/src/cli/import.ts",
+    "laporan": "tsx server/src/cli/laporan.ts",
+    "test": "vitest run",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
